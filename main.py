@@ -9,7 +9,7 @@ def get_time():
 
 @app.route("/clock/hours")
 def hours():
-    return jsonify(format(get_time().hour, "05b"))
+    return format(get_time().second, "06b"), 200, {"Content-Type": "text/plain"}
 
 @app.route("/clock/minutes")
 def minutes():
