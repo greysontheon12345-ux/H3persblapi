@@ -1,5 +1,6 @@
 
-from flask import Flask, Response
+
+from flask import Flask, jsonify
 from datetime import datetime
 from zoneinfo import ZoneInfo
 
@@ -17,12 +18,12 @@ def home():
 
 @app.route("/clock/hours")
 def hours():
-    return Response(binary8(get_time().hour), mimetype="text/plain")
+    return jsonify({"hours": binary8(get_time().hour)})
 
 @app.route("/clock/minutes")
 def minutes():
-    return Response(binary8(get_time().minute), mimetype="text/plain")
+    return jsonify({"minutes": binary8(get_time().minute)})
 
 @app.route("/clock/seconds")
 def seconds():
-    return Response(binary8(get_time().second), mimetype="text/plain")
+    return jsonify({"seconds": binary8(get_time().second)})
